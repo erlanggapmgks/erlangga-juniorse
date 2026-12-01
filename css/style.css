@@ -217,9 +217,43 @@ html.light       .project-header:hover { background: rgba(22,101,52,.05); }
 
 .project-detail {
   max-height: 0; overflow: hidden; opacity: 0;
-  transition: max-height .45s cubic-bezier(.4,0,.2,1), opacity .3s ease;
+  transition: max-height .55s cubic-bezier(.4,0,.2,1), opacity .35s ease;
 }
-.project-row.open .project-detail { max-height: 500px; opacity: 1; }
+.project-row.open .project-detail { max-height: 900px; opacity: 1; }
+
+/* ══════════════════════════════════════════
+   PROJECT IMAGE PREVIEW
+══════════════════════════════════════════ */
+.project-preview {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-header);
+  line-height: 0;
+}
+.project-preview img {
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: opacity .3s ease;
+}
+
+.project-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 639px) {
+  .project-preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-preview img {
+    max-height: 200px;
+  }
+}
 
 /* ══════════════════════════════════════════
    TAGS
