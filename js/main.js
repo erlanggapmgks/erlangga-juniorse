@@ -8,6 +8,28 @@
   }
 })();
 
+/* ══════════════════════════════════════════
+   PRELOADER
+══════════════════════════════════════════ */
+(function initPreloader() {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) return;
+
+  // Total animation duration:
+  // bracket delay 0.1s + bracket anim 0.5s = visible at ~0.6s
+  // last char delay = 0.4 + 8 * 0.07 = 0.96s + 0.35s anim = ~1.31s
+  // Add 0.6s hold after last char finishes → fade at ~1.9s
+  const fadeTiming = (0.4 + 8 * 0.07 + 0.35 + 0.6) * 1000; // ≈ 1950ms
+
+  setTimeout(() => {
+    preloader.classList.add('fade-out');
+    // Remove from DOM after transition ends (0.6s)
+    preloader.addEventListener('transitionend', () => {
+      preloader.remove();
+    }, { once: true });
+  }, fadeTiming);
+})();
+
 document.getElementById('theme-toggle').addEventListener('click', () => {
   const isLight = document.documentElement.classList.toggle('light');
   localStorage.setItem('theme', isLight ? 'light' : 'dark');
