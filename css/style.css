@@ -449,6 +449,7 @@ html.light       .icon-btn:hover { border-color: var(--accent); background: rgba
 html:not(.light) .visit-link:hover { opacity: 1; background: rgba(0,179,126,.08); }
 html.light       .visit-link:hover { opacity: 1; background: rgba(22,101,52,.07); }
 .visit-link path { stroke: var(--accent); }
+.visit-link:hover { animation: btn-shake 0.5s ease infinite; }
 
 /* ══════════════════════════════════════════
    CTA BUTTON
@@ -458,7 +459,19 @@ html.light       .visit-link:hover { opacity: 1; background: rgba(22,101,52,.07)
   color: var(--accent-ink);
   transition: opacity .2s;
 }
-.cta-primary:hover { opacity: .9; }
+.cta-primary:hover { opacity: .9; animation: btn-shake 0.5s ease infinite; }
+
+/* ══════════════════════════════════════════
+   BUTTON SHAKE
+══════════════════════════════════════════ */
+@keyframes btn-shake {
+  0%   { transform: rotate(0deg)    translateX(0); }
+  20%  { transform: rotate(-1.2deg) translateX(-2px); }
+  40%  { transform: rotate(1.2deg)  translateX(2px); }
+  60%  { transform: rotate(-0.8deg) translateX(-1px); }
+  80%  { transform: rotate(0.8deg)  translateX(1px); }
+  100% { transform: rotate(0deg)    translateX(0); }
+}
 
 /* ══════════════════════════════════════════
    EXPERIENCE TIMELINE
